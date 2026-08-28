@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ConferenceBooking.BLL/ConferenceBooking.BLL.csproj" />
+  <Project Path="ConferenceBooking.DAL/ConferenceBooking.DAL.csproj" />
+  <Project Path="ConferenceBooking.Tests/ConferenceBooking.Tests.csproj" Id="216fcdca-0d1f-4ccc-9122-b91c21eee338" />
+  <Project Path="ConferenceBooking/ConferenceBooking.API.csproj" />
+</Solution>
