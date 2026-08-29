@@ -2,7 +2,7 @@
 
 ConferenceBooking is an ASP.NET Core Web API for managing conference room rentals, bookings and business analytics.
 
-The application allows customers to search available conference rooms, create bookings, select additional services, calculate rental costs automatically and generate analytical reports for business users.
+The application allows customers to search available conference rooms, create bookings, select additional services, calculate rental costs automatically and generate analytical reports.
 
 ---
 
@@ -63,7 +63,7 @@ The rental price is calculated automatically using:
 | 12:00 - 14:00 | +15% |
 | 18:00 - 23:00 | -20% |
 
-Pricing rules are stored in application configuration and can be changed without modifying source code. 【1-eb3316】【2-43acd9】【3-05b745】
+Pricing rules are stored in application configuration and can be changed without modifying source code.
 
 ## Business Reports
 
@@ -72,8 +72,6 @@ The application provides:
 - Revenue by conference room
 - Most popular conference rooms
 - Most popular additional services
-
-【4-3f1fe1】【5-833059】
 
 ---
 
@@ -107,10 +105,6 @@ CustomersController
 ReportsController
 ```
 
-【6-10fe0e】【7-382d91】【8-010c3e】【9-d8af20】
-
----
-
 ## Business Logic Layer
 
 Responsible for:
@@ -123,9 +117,7 @@ PriceCalculator
 ReportService
 ```
 
-Business rules and validations are isolated from data access code. 【10-26bdb6】【11-624784】【12-8add79】【13-73638c】【4-3f1fe1】
-
----
+Business rules and validations are isolated from data access code.
 
 ## Data Access Layer
 
@@ -138,7 +130,7 @@ Repositories
 DTOs
 ```
 
-Entity Framework Core is used as ORM with PostgreSQL database support. 【14-8be5bd】【15-4b20df】【16-99ad80】【17-ef45dd】【18-d3ca9f】
+Entity Framework Core is used as ORM with PostgreSQL database support.
 
 ---
 
@@ -155,15 +147,15 @@ CustomerRepository
 ServiceRepository
 ```
 
-Repositories encapsulate data access logic and provide abstraction over Entity Framework Core. 【15-4b20df】【16-99ad80】【17-ef45dd】【18-d3ca9f】
+Repositories encapsulate data access logic and provide abstraction over Entity Framework Core.
 
 ## Service Layer Pattern
 
-All business logic is implemented inside dedicated service classes and accessed through interfaces. 【19-1f9e0a】【20-89caa8】【21-1d5a69】【22-5ad001】【5-833059】
+All business logic is implemented inside dedicated service classes and accessed through interfaces.
 
 ## DTO Pattern
 
-DTOs are used to isolate API contracts from domain entities and simplify data transfer between layers. 【23-f973af】【24-3b25c3】【25-48018a】【26-1f6c8c】
+DTOs are used to isolate API contracts from domain entities and simplify data transfer between layers.
 
 ---
 
@@ -178,7 +170,7 @@ IsDeleted
 DeletedAt
 ```
 
-Deleted records remain in the database and are automatically filtered from queries. 【14-8be5bd】【27-4e9e66】
+Deleted records remain in the database and are automatically filtered from queries.
 
 ## Audit Fields
 
@@ -190,7 +182,7 @@ UpdatedAt
 DeletedAt
 ```
 
-Audit information is maintained automatically during SaveChanges execution. 【14-8be5bd】【27-4e9e66】
+Audit information is maintained automatically during SaveChanges execution.
 
 ## Global Exception Handling
 
@@ -203,8 +195,6 @@ Supported responses:
 - 404 Not Found
 - 409 Conflict
 - 500 Internal Server Error
-
-【28-0ffa72】
 
 ## Logging
 
@@ -219,11 +209,9 @@ Log files are written to:
 logs/
 ```
 
-【29-07a568】【1-eb3316】
-
 ## Swagger
 
-Swagger UI is configured for API documentation and testing. 【29-07a568】
+Swagger UI is configured for API documentation and testing.
 
 ---
 
@@ -248,8 +236,6 @@ Projector - 500
 Wi-Fi - 300
 Sound - 700
 ```
-
-【14-8be5bd】
 
 ---
 
@@ -290,8 +276,6 @@ Total:
 ```text
 13 Unit Tests
 ```
-
-【30-f5d075】【31-d1ac61】【32-d1e68a】
 
 ---
 
@@ -334,11 +318,9 @@ GET /api/reports/popular-conference-rooms
 GET /api/reports/popular-services
 ```
 
-【6-10fe0e】【7-382d91】【8-010c3e】【9-d8af20】
-
 ---
 
-# Run
+# Running The Application
 
 ## Restore Packages
 

@@ -42,8 +42,6 @@ Conference rooms contain:
 - Hourly rate
 - Available services
 
-【11-624784】【25-48018a】【33-13caf9】【34-21df36】
-
 ---
 
 ## Customers
@@ -58,8 +56,6 @@ Business rule:
 
 - Customer email addresses must be unique
 
-【12-8add79】【17-ef45dd】【14-8be5bd】
-
 ---
 
 ## Booking Workflow
@@ -73,8 +69,6 @@ Booking creation performs the following validations:
 - Booking overlap detection
 
 The system prevents booking the same room during overlapping periods.
-
-【10-26bdb6】【15-4b20df】
 
 ---
 
@@ -93,8 +87,6 @@ Pricing rules are configurable through application settings.
 
 Business logic is isolated inside a dedicated PriceCalculator service.
 
-【13-73638c】【2-43acd9】【3-05b745】【1-eb3316】
-
 ---
 
 # Reporting
@@ -112,8 +104,6 @@ Shows which conference rooms are booked most frequently.
 ## Popular Services Report
 
 Shows which additional services are selected most often.
-
-【4-3f1fe1】【35-991fa7】【36-7f001f】【37-f6dc21】
 
 ---
 
@@ -151,7 +141,11 @@ Implemented repositories:
 - CustomerRepository
 - ServiceRepository
 
-【15-4b20df】【16-99ad80】【17-ef45dd】【18-d3ca9f】
+Benefits:
+
+- Decouples business logic from data access
+- Simplifies maintenance
+- Improves testability
 
 ---
 
@@ -165,15 +159,23 @@ Business rules are implemented in dedicated services:
 - PriceCalculator
 - ReportService
 
-【10-26bdb6】【11-624784】【12-8add79】【13-73638c】【4-3f1fe1】
+Benefits:
+
+- Centralized business logic
+- Better maintainability
+- Easier testing
 
 ---
 
 ## DTO Pattern
 
-DTOs isolate internal domain entities from API contracts and provide clean request/response models.
+DTOs isolate internal entities from API contracts and provide clean request/response models.
 
-【23-f973af】【24-3b25c3】【25-48018a】【26-1f6c8c】
+Benefits:
+
+- Improved API design
+- Reduced coupling
+- Better separation between layers
 
 ---
 
@@ -195,12 +197,10 @@ Implemented features:
 
 - Entity relationships
 - Composite keys
-- Seed Data
-- Soft Delete
-- Audit Fields
-- Query Filters
-
-【14-8be5bd】
+- Data seeding
+- Soft delete
+- Audit fields
+- Query filters
 
 ---
 
@@ -214,7 +214,7 @@ Deleted records:
 - Preserve historical information
 - Are excluded from normal queries
 
-【14-8be5bd】【27-4e9e66】
+This approach improves data traceability and reporting capabilities.
 
 ---
 
@@ -230,7 +230,7 @@ DeletedAt
 
 for all auditable entities.
 
-【27-4e9e66】【14-8be5bd】
+This provides full tracking of entity lifecycle events.
 
 ---
 
@@ -240,15 +240,13 @@ A global exception middleware is used to provide centralized exception processin
 
 Supported HTTP responses include:
 
-- 400
-- 401
-- 404
-- 409
-- 500
+- 400 Bad Request
+- 401 Unauthorized
+- 404 Not Found
+- 409 Conflict
+- 500 Internal Server Error
 
 The middleware also logs unexpected exceptions.
-
-【28-0ffa72】
 
 ---
 
@@ -261,7 +259,11 @@ Log destinations:
 - Console
 - Rolling log files
 
-【29-07a568】【1-eb3316】
+Benefits:
+
+- Easier troubleshooting
+- Better diagnostics
+- Application monitoring support
 
 ---
 
@@ -269,7 +271,7 @@ Log destinations:
 
 Swagger is configured for endpoint discovery and API testing.
 
-【29-07a568】
+Developers can validate endpoints directly through Swagger UI without external tools.
 
 ---
 
@@ -285,9 +287,9 @@ Moq
 FluentAssertions
 ```
 
-Covered components:
-
 ## BookingService
+
+Covered scenarios:
 
 - Room validation
 - Customer validation
@@ -296,12 +298,16 @@ Covered components:
 
 ## CustomerService
 
+Covered scenarios:
+
 - Customer creation
 - Duplicate email validation
 - Customer retrieval
 - Customer deletion validation
 
 ## PriceCalculator
+
+Covered scenarios:
 
 - Invalid booking period validation
 - Base pricing calculation
@@ -319,7 +325,20 @@ PriceCalculatorTests:  5
 Total: 13 Tests
 ```
 
-【30-f5d075】【31-d1ac61】【32-d1e68a】
+---
+
+# Additional Business Features
+
+The solution includes several features beyond the basic requirements:
+
+- Configurable pricing engine
+- Revenue analytics
+- Popular conference room analytics
+- Popular services analytics
+- Soft delete support
+- Audit tracking
+- Automated testing
+- Global exception handling
 
 ---
 
@@ -336,4 +355,4 @@ The solution satisfies all mandatory requirements of the assignment and addition
 - Automated unit testing
 - Structured layered architecture
 
-The project is designed for future scalability and extension while maintaining separation of concerns and clean architecture principles.
+The project was designed with maintainability, scalability and testability in mind, making it suitable for future expansion and production-oriented development.
